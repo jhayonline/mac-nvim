@@ -26,7 +26,7 @@ A focused Neovim setup for day-to-day coding, with fast navigation, LSP-backed e
 
 ### Language stacks
 
-Four stacks are set up end to end, each with its own document:
+Seven stacks are set up end to end, each with its own document:
 
 | Stack | Highlights | Docs |
 | --- | --- | --- |
@@ -34,6 +34,9 @@ Four stacks are set up end to end, each with its own document:
 | Vue 3 / Nuxt 4 + React / TypeScript | `vue_ls` + Vue-aware `ts_ls`, Tailwind, ESLint, Emmet, prettier, Treesitter | [`doc/frontend.md`](doc/frontend.md) |
 | Rust | rustfmt on save, `crates.nvim`, CodeLLDB debugging, manual Cargo checks | [`doc/rust.md`](doc/rust.md) |
 | PHP (Laravel **and** vanilla) | intelephense with framework stubs, Blade, `:Artisan*`, `:Php*`, Pint | [`doc/php.md`](doc/php.md) |
+| Flutter / Dart | flutter-tools: hot reload, devices/emulators, DevTools, Dart debugging | [`doc/mobile.md`](doc/mobile.md) |
+| Swift / SwiftUI / iOS | sourcekit-lsp + xcodebuild.nvim: build, run, test, previews, lldb-dap | [`doc/mobile.md`](doc/mobile.md) |
+| raylib (C/C++) | clangd, `:Raylib*` scaffold/build/run/debug | [`doc/mobile.md`](doc/mobile.md#raylib-cc) |
 - A custom theme picker with persisted selection and quick next/previous theme commands.
 - Practical UI touches: file tree, bufferline, lualine, diagnostics, folds, markdown rendering, and quality-of-life editing plugins.
 

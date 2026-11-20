@@ -161,6 +161,9 @@ return {
 				"kotlin",
 				-- settings.gradle and gradle.properties are properties files.
 				"properties",
+				-- Flutter. kotlin and groovy above already cover its android/
+				-- Gradle files.
+				"dart",
 			},
 			incremental_selection = {
 				enable = true,

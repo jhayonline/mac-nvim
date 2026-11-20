@@ -627,19 +627,12 @@ return {
 		vim.lsp.enable("taplo")
 
 		-- ============================
-		-- dart
+		-- dart / flutter
 		-- ============================
-		vim.lsp.config("dartls", {
-			capabilities = capabilities,
-			filetypes = { "dart" },
-			settings = {
-				dart = {
-					completeFunctionCalls = true,
-					showTodos = true,
-				},
-			},
-		})
-		vim.lsp.enable("dartls")
+		-- dartls is started by flutter-tools.nvim (engine.plugins.flutter),
+		-- which resolves the SDK from `flutter` and adds hot reload, devices
+		-- and debugging around it. Enabling it here too would put a second
+		-- analysis server on every .dart buffer.
 
 		-- ============================
 		-- css / scss

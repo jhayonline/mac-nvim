@@ -8,6 +8,7 @@
 --   pint             vendor/bin/pint             -> global pint
 --   csharpier        dotnet csharpier (pinned)   -> global csharpier
 --   rustfmt          the toolchain's rustfmt, with the edition read from Cargo.toml
+--   dart format      the Flutter SDK's
 --
 -- Format-on-save is deliberately split across three places, because they use
 -- different mechanisms and have different escape hatches:
@@ -132,6 +133,10 @@ return {
 				return { "pint" }
 			end,
 			blade = { "blade-formatter" },
+
+			-- `dart format` is the only Dart formatter and ships with the
+			-- Flutter SDK; it reads the page width from analysis_options.yaml.
+			dart = { "dart_format" },
 		},
 
 		formatters = {

@@ -161,9 +161,18 @@ return {
 				"kotlin",
 				-- settings.gradle and gradle.properties are properties files.
 				"properties",
-				-- Flutter. kotlin and groovy above already cover its android/
-				-- Gradle files.
+				-- Mobile. dart for Flutter; objc for the Objective-C that still
+				-- turns up in iOS projects and in Flutter's ios/Runner. kotlin
+				-- and groovy above already cover Flutter's android/ Gradle files.
+				--
+				-- swift is deliberately NOT listed. Its parser must be generated
+				-- from grammar.js, and this (frozen) master branch calls
+				-- `tree-sitter generate --no-bindings`, a flag tree-sitter 0.26+
+				-- removed -- so listing it means a failed install on every
+				-- launch. Swift buffers use Neovim's built-in syntax/swift.vim
+				-- until the parser is built by hand (see doc/mobile.md).
 				"dart",
+				"objc",
 			},
 			incremental_selection = {
 				enable = true,

@@ -635,6 +635,28 @@ return {
 		-- analysis server on every .dart buffer.
 
 		-- ============================
+		-- swift / swiftui
+		-- ============================
+		-- sourcekit-lsp ships with Xcode and the Command Line Tools. For a
+		-- Swift package it reads Package.swift directly. For an .xcodeproj or
+		-- .xcworkspace it cannot see the build settings on its own: it needs
+		-- the buildServer.json that `xcode-build-server config` writes, which
+		-- xcodebuild.nvim regenerates whenever you pick a scheme with
+		-- :XcodebuildSetup / :XcodebuildSelectScheme. Without that file,
+		-- every UIKit/SwiftUI import is "no such module".
+		--
+		-- Swift only: clangd keeps C, C++ and Objective-C. Root detection is
+		-- lspconfig's own (buildServer.json, then *.xcodeproj/*.xcworkspace,
+		-- then Package.swift), and its watched-files capability is merged in
+		-- on top of these.
+		vim.lsp.config("sourcekit", {
+			capabilities = capabilities,
+			on_attach = enable_inlay_hints,
+			filetypes = { "swift" },
+		})
+		vim.lsp.enable("sourcekit")
+
+		-- ============================
 		-- css / scss
 		-- ============================
 		vim.lsp.config("cssls", {

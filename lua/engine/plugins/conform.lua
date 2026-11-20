@@ -9,6 +9,7 @@
 --   csharpier        dotnet csharpier (pinned)   -> global csharpier
 --   rustfmt          the toolchain's rustfmt, with the edition read from Cargo.toml
 --   dart format      the Flutter SDK's
+--   swift format     the Swift toolchain's (swiftformat when a .swiftformat exists)
 --
 -- Format-on-save is deliberately split across three places, because they use
 -- different mechanisms and have different escape hatches:
@@ -134,9 +135,30 @@ return {
 			end,
 			blade = { "blade-formatter" },
 
+			-- ---------------------------------------------------------------
+			-- Mobile: Dart / Flutter and Swift
+			-- ---------------------------------------------------------------
 			-- `dart format` is the only Dart formatter and ships with the
 			-- Flutter SDK; it reads the page width from analysis_options.yaml.
 			dart = { "dart_format" },
+
+			-- Swift has two formatters with different styles, and a project
+			-- picks one by committing its config file:
+			--
+			--   swiftformat    (nicklockwood) when a .swiftformat file exists
+			--   swift format   (the official swift-format, bundled with the
+			--                  Swift 6 toolchain -- no install needed)
+			--                  otherwise; honours a .swift-format file
+			swift = function(bufnr)
+				local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+				if dir ~= "" then
+					local found = vim.fs.find(".swiftformat", { path = dir, upward = true, type = "file" })[1]
+					if found and vim.fn.executable("swiftformat") == 1 then
+						return { "swiftformat" }
+					end
+				end
+				return { "swift" }
+			end,
 		},
 
 		formatters = {

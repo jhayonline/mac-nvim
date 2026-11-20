@@ -355,9 +355,16 @@ return {
 				"--clang-tidy",
 				"--query-driver=" .. query_drivers,
 			},
+			-- Flags for a file with no compile_commands.json around it -- a
+			-- quick raylib sketch, say. The key is camelCase: it was spelled
+			-- `fallbackflags` before, which clangd silently ignored. The
+			-- Homebrew include dir is what lets `#include <raylib.h>` resolve
+			-- in such a loose file; real projects get their flags from the
+			-- compile_commands.json CMake writes (see engine.core.raylib).
 			init_options = {
-				fallbackflags = {
+				fallbackFlags = {
 					"-std=c++23",
+					"-I" .. require("engine.core.macos").homebrew_prefix() .. "/include",
 				},
 			},
 		})

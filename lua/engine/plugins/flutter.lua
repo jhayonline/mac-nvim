@@ -15,7 +15,9 @@
 --   :FlutterPubGet                  after editing pubspec.yaml
 --   nvim-dap                        breakpoints in Dart via the SDK's own debug adapter
 --
--- Keymaps live under <leader>F (the `keys` table below).
+-- Keymaps live under <leader>F (the `keys` table below). engine.core.flutter
+-- adds the production side on the same prefix: Device Hub simulators, tests,
+-- analyze, build_runner, release builds and flavors from .vscode/launch.json.
 
 local function capabilities()
 	local ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
@@ -30,7 +32,17 @@ return {
 	-- Loads on the first .dart buffer, or on any <leader>F key / :Flutter*
 	-- command, so you can pick a device before opening a file.
 	ft = { "dart" },
-	cmd = { "FlutterRun", "FlutterDevices", "FlutterEmulators", "FlutterCommands", "FlutterPubGet" },
+	cmd = {
+		"FlutterRun",
+		"FlutterDebug",
+		"FlutterAttach",
+		"FlutterDevices",
+		"FlutterEmulators",
+		"FlutterCommands",
+		"FlutterPubGet",
+		"FlutterPubUpgrade",
+		"FlutterDevTools",
+	},
 	keys = {
 		{ "<leader>Fc", "<cmd>FlutterCommands<cr>", desc = "Flutter: command palette" },
 		{ "<leader>Fr", "<cmd>FlutterRun<cr>", desc = "Flutter: run" },
@@ -59,10 +71,15 @@ return {
 	config = function()
 		require("flutter-tools").setup({
 			ui = { border = "rounded" },
+			-- Use the project's pinned SDK when it has one (`fvm use`), so the
+			-- editor, `flutter run` and CI all agree on the Flutter version.
+			fvm = vim.fs.find(".fvm", { upward = true, type = "directory", path = vim.uv.cwd() })[1] ~= nil,
 			decorations = {
+				-- Shown in lualine (engine.plugins.lualine).
 				statusline = {
 					app_version = true,
 					device = true,
+					project_config = true,
 				},
 			},
 			debugger = {

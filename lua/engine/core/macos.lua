@@ -101,6 +101,83 @@ function M.java_runtimes()
 	return runtimes
 end
 
+-- `xcode-select` often still points at the Command Line Tools after Xcode is
+-- installed. That is enough for clang, but not for anything that needs the
+-- iOS SDK or CoreSimulator: `flutter devices` finds no simulators,
+-- `xcrun simctl` does not exist and xcodebuild refuses to run. Pointing
+-- DEVELOPER_DIR at Xcode fixes that for every child process Neovim starts,
+-- without needing `sudo xcode-select -s`.
+
+local function is_dir(path)
+	local stat = uv.fs_stat(path)
+	return stat and stat.type == "directory" or false
+end
+
+---The active developer directory, as `xcode-select -p` would report it.
+function M.selected_developer_dir()
+	if vim.env.DEVELOPER_DIR and vim.env.DEVELOPER_DIR ~= "" then
+		return vim.env.DEVELOPER_DIR
+	end
+	-- xcode-select stores its choice in this symlink; reading it avoids a
+	-- process spawn at startup.
+	local link = uv.fs_readlink("/var/db/xcode_select_link")
+	if link then
+		return link
+	end
+	if vim.fn.executable("xcode-select") == 1 then
+		local result = vim.system({ "xcode-select", "-p" }, { text = true }):wait()
+		if result.code == 0 then
+			return vim.trim(result.stdout)
+		end
+	end
+end
+
+---Developer directory of the newest installed Xcode.app, or nil.
+function M.xcode_developer_dir()
+	local candidates = { "/Applications/Xcode.app" }
+	local others = vim.fn.glob("/Applications/Xcode*.app", false, true)
+	table.sort(others, function(a, b)
+		return a > b
+	end)
+	vim.list_extend(candidates, others)
+	for _, app in ipairs(candidates) do
+		local dir = app .. "/Contents/Developer"
+		if is_dir(dir .. "/Platforms/iPhoneSimulator.platform") or is_dir(dir .. "/Platforms/iPhoneOS.platform") then
+			return dir
+		end
+	end
+end
+
+---Point DEVELOPER_DIR at Xcode when the selected one is the Command Line
+---Tools. Returns the directory now in effect.
+function M.ensure_xcode_developer_dir()
+	local selected = M.selected_developer_dir()
+	if selected and not selected:find("CommandLineTools", 1, true) and is_dir(selected) then
+		return selected
+	end
+	local xcode = M.xcode_developer_dir()
+	if xcode then
+		vim.env.DEVELOPER_DIR = xcode
+		return xcode
+	end
+	return selected
+end
+
+---Xcode's Device Hub (Xcode 27+), falling back to Simulator.app on older
+---Xcodes. This is the same lookup `flutter emulators --launch` does.
+function M.simulator_app()
+	local developer_dir = M.ensure_xcode_developer_dir()
+	if not developer_dir then
+		return nil
+	end
+	local hub = vim.fs.dirname(developer_dir) .. "/Applications/DeviceHub.app"
+	if is_dir(hub) then
+		return hub
+	end
+	local simulator = developer_dir .. "/Applications/Simulator.app"
+	return is_dir(simulator) and simulator or nil
+end
+
 function M.clang_query_drivers()
 	local bin = M.homebrew_prefix() .. "/bin"
 	return {

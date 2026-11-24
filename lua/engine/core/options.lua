@@ -17,6 +17,11 @@ opt.preserveindent = true
 
 opt.wrap = false
 
+-- Per-project .nvim.lua (e.g. Flutter flavors via
+-- require("flutter-tools").setup_project{...}). Neovim asks before running
+-- one it has not seen, and again whenever it changes (:help trust).
+opt.exrc = true
+
 opt.ignorecase = true
 opt.smartcase = true
 

@@ -56,6 +56,8 @@ return {
 			"intelephense",
 			"marksman",
 			"jsonls",
+			-- pubspec.yaml, analysis_options.yaml, CI workflows (schemastore).
+			"yamlls",
 			"taplo",
 			"bashls",
 			"zls",

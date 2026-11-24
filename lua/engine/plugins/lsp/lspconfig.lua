@@ -618,6 +618,24 @@ return {
 		vim.lsp.enable("jsonls")
 
 		-- ============================
+		-- yaml
+		-- ============================
+		-- Schemas come from schemastore.org by file name, so pubspec.yaml,
+		-- analysis_options.yaml, GitHub workflows and codemagic.yaml are
+		-- validated and completed.
+		vim.lsp.config("yamlls", {
+			capabilities = capabilities,
+			settings = {
+				yaml = {
+					keyOrdering = false,
+					schemaStore = { enable = true, url = "https://www.schemastore.org/api/json/catalog.json" },
+				},
+				redhat = { telemetry = { enabled = false } },
+			},
+		})
+		vim.lsp.enable("yamlls")
+
+		-- ============================
 		-- toml
 		-- ============================
 		vim.lsp.config("taplo", {

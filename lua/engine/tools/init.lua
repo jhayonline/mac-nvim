@@ -2,6 +2,8 @@
 local M = {}
 
 function M.setup()
+	require("engine.tools.luxid_annotations").setup()
+
 	local group = vim.api.nvim_create_augroup("SalarIncludeFormatter", { clear = true })
 
 	-- C/C++ include formatter

@@ -4,7 +4,6 @@ return {
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
-		{ "folke/neodev.nvim", opts = {} },
 	},
 	config = function()
 		local lspconfig = require("lspconfig")
@@ -373,27 +372,7 @@ return {
 		-- ============================
 		-- lua
 		-- ============================
-		vim.lsp.config("lua_ls", {
-			capabilities = capabilities,
-			settings = {
-				lua = {
-					runtime = {
-						version = "luajit",
-					},
-					diagnostics = {
-						globals = { "vim" },
-					},
-					workspace = {
-						checkthirdparty = false,
-						library = vim.api.nvim_get_runtime_file("", true),
-					},
-					completion = {
-						callsnippet = "replace",
-					},
-				},
-			},
-		})
-		vim.lsp.enable("lua_ls")
+		require("engine.core.lua_dev").configure_lsp(capabilities)
 
 		-- auto-format on save
 		vim.api.nvim_create_autocmd("bufwritepre", {

@@ -31,6 +31,7 @@ return {
 
 	opts = {
 		formatters_by_ft = {
+			lua = { "stylua" },
 			gdscript = { "gdscript-formatter", "gdformat" },
 
 			-- CSharpier is the gofmt of C#: no options to argue over. It
@@ -162,6 +163,7 @@ return {
 		},
 
 		formatters = {
+			stylua = { prepend_args = require("engine.core.lua_dev").stylua_args },
 			-- Blade templates are indented like HTML, 4 spaces, and the
 			-- formatter otherwise leaves @directives on their own indent level.
 			["blade-formatter"] = {

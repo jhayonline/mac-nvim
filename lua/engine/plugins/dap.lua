@@ -4,6 +4,7 @@ return {
 
     config = function()
         local dap = require("dap")
+        require("engine.core.lua_dev").configure_debugger(dap)
         local uv = vim.uv or vim.loop
 
         local function file_exists(path)

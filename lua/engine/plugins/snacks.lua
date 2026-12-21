@@ -38,6 +38,12 @@ return {
 
 		-- Keeps window layout stable when the last buffer is deleted.
 		bufdelete = {},
+
+		-- Opening an image shows the picture instead of its bytes, drawn
+		-- with the kitty graphics protocol (Ghostty supports it). Also draws
+		-- images linked from markdown. 3D models go through the same viewer
+		-- after Blender renders them: see engine.core.media.
+		image = {},
 	},
 
 	keys = {

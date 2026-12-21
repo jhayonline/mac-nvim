@@ -78,6 +78,12 @@ return {
 
 		telescope.setup({
 			defaults = {
+				-- Show images and 3D models in the preview pane (engine.core.media).
+				preview = {
+					filetype_hook = function(filepath, bufnr)
+						return require("engine.core.media").telescope_hook(filepath, bufnr)
+					end,
+				},
 				vimgrep_arguments = rg_arguments,
 				file_ignore_patterns = segment_patterns(ignored_dirs),
 				path_display = { "smart" },

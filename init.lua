@@ -10,5 +10,6 @@ if stat and stat.size > max_lsp_log_size then
 end
 
 vim.lsp.log.set_level(vim.log.levels.ERROR)
+require("yuwai").setup()
 require("engine.core")
 require("engine.lazy")

@@ -33,6 +33,7 @@ return {
 			}
 
 			require("nvim-treesitter.query_predicates")
+			require("yuwai").patch_treesitter_mimetype()
 
 			vim.treesitter.query.add_directive("set-lang-from-info-string!", function(match, _, bufnr, pred, metadata)
 				local captured = match[pred[2]]

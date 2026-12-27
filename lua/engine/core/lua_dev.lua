@@ -16,10 +16,10 @@ end
 
 local function engine_dir(root)
 	local bundled = root .. "/.luxid/current/src"
-	if exists(bundled .. "/engine/VERSION") then
+	if exists(bundled .. "/luxid/VERSION") or exists(bundled .. "/engine/VERSION") then
 		return bundled
 	end
-	if exists(root .. "/src/engine/VERSION") then
+	if exists(root .. "/src/luxid/VERSION") or exists(root .. "/src/engine/VERSION") then
 		return root .. "/src"
 	end
 end

@@ -1,4 +1,4 @@
-# Mobile (Flutter, Swift/SwiftUI) and raylib
+# Mobile (Flutter, React Native, Swift/SwiftUI) and raylib
 
 ## Flutter / Dart
 
@@ -82,6 +82,29 @@ iOS needs full Xcode and CocoaPods (`brew install cocoapods`, already
 installed). Android needs Android Studio (SDK + an emulator), then
 `flutter doctor --android-licenses`. `flutter doctor` (`<leader>FD`) tells you
 what is missing.
+
+## React Native / Expo
+
+`lua/engine/core/react_native.lua`. In a project whose `package.json` depends on
+`expo` or `react-native`, these `<leader>F` keys switch from Flutter to React
+Native. Editing uses `ts_ls` and prettier, like any TypeScript project.
+
+`<leader>FS` boots the simulator you pick and runs the project's own
+`expo run:ios` on it. It asks before the first build, which downloads a few
+hundred MB. Saving a file fast-refreshes the app.
+
+| Key | Action |
+| --- | --- |
+| `<leader>FS` | pick iOS simulator, boot in Device Hub, run |
+| `<leader>Fd` | pick a connected iPhone or iPad, run |
+| `<leader>Fr` | run again on the last device |
+| `<leader>Fh` / `<leader>FR` | reload |
+| `<leader>Fq` | quit |
+| `<leader>Fl` | toggle the build / Metro log |
+| `<leader>Fc` / `<leader>Ft` | developer menu / React Native DevTools |
+| `<leader>FA` | `tsc` whole project → quickfix |
+| `<leader>Fp` | install packages (npm, bun, pnpm or yarn, from the lockfile) |
+| `<leader>FH` / `<leader>FD` | open Device Hub / `expo-doctor` (downloads it if needed) |
 
 ## Swift / SwiftUI / iOS
 

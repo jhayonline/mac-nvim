@@ -36,6 +36,7 @@ These language stacks have dedicated setup guides:
 | Lua / LuaJIT / Luxid | LuaLS, Treesitter, StyLua, `:LuaRun`, and breakpoint debugging | [`doc/lua.md`](doc/lua.md) |
 | PHP (Laravel **and** vanilla) | intelephense with framework stubs, Blade, `:Artisan*`, `:Php*`, Pint | [`doc/php.md`](doc/php.md) |
 | Flutter / Dart | flutter-tools: hot reload, devices/emulators, DevTools, Dart debugging | [`doc/mobile.md`](doc/mobile.md) |
+| React Native / Expo | ts_ls, prettier, simulator and iPhone picker, reload, DevTools, typecheck | [`doc/mobile.md`](doc/mobile.md#react-native--expo) |
 | Swift / SwiftUI / iOS | sourcekit-lsp + xcodebuild.nvim: build, run, test, previews, lldb-dap | [`doc/mobile.md`](doc/mobile.md) |
 | raylib (C/C++) | clangd, `:Raylib*` scaffold/build/run/debug | [`doc/mobile.md`](doc/mobile.md#raylib-cc) |
 - A custom theme picker with persisted selection and quick next/previous theme commands.

@@ -307,6 +307,7 @@ local function run_on(udid)
 end
 
 ---Pick an iOS simulator, boot it in Device Hub and (optionally) run on it.
+---`opts.on_ready(sim)` replaces the Flutter run (engine.core.react_native).
 function M.simulators(opts)
 	opts = opts or {}
 	macos.ensure_xcode_developer_dir()
@@ -336,7 +337,9 @@ function M.simulators(opts)
 				end
 				local function after_boot()
 					M.open_device_hub()
-					if opts.run ~= false and M.root() then
+					if opts.on_ready then
+						opts.on_ready(sim)
+					elseif opts.run ~= false and M.root() then
 						run_on(sim.udid)
 					else
 						notify(sim.name .. " is ready")

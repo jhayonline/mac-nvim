@@ -352,6 +352,11 @@ return {
 				"clangd",
 				"--background-index",
 				"--clang-tidy",
+				-- Lets clangd resolve C++20 `import`s by building its own
+				-- module files. Without it, clangd tries to read the ones the
+				-- project's compiler wrote, which fails unless both are the
+				-- exact same LLVM build.
+				"--experimental-modules-support",
 				"--query-driver=" .. query_drivers,
 			},
 			-- Flags for a file with no compile_commands.json around it -- a
